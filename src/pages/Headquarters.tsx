@@ -60,7 +60,7 @@ export function Headquarters() {
               <span className="hub-task-number">1</span>
               <div className="hub-task-content">
                 <h3>Read the fact sheet</h3>
-                <p>Understand the scenario with visualizations and explanations.</p>
+                <p>Das Thema Scheinkorrelation kompakt erklärt.</p>
               </div>
             </button>
 
@@ -68,7 +68,7 @@ export function Headquarters() {
               <span className="hub-task-number">2</span>
               <div className="hub-task-content">
                 <h3>Explore the data</h3>
-                <p>Use the data explorer to examine variables and patterns.</p>
+                <p>Simulierte Daten im Detail ansehen.</p>
               </div>
             </button>
 
@@ -76,7 +76,7 @@ export function Headquarters() {
               <span className="hub-task-number">3</span>
               <div className="hub-task-content">
                 <h3>Analyze relationships</h3>
-                <p>Use the effect explorer to compare variables and spot correlations.</p>
+                <p>Zusammenhänge und Korrelationen zwischen Variablen analysieren.</p>
               </div>
             </button>
 
@@ -84,15 +84,15 @@ export function Headquarters() {
               <span className="hub-task-number">4</span>
               <div className="hub-task-content">
                 <h3>Test for confounding</h3>
-                <p>Use regression analysis to control for confounding variables.</p>
+                <p>Den Einfluss konfundieren Drittvariablen testen.</p>
               </div>
             </button>
 
             <button className="hub-task-item" onClick={openDecisionRoom}>
               <span className="hub-task-number">5</span>
               <div className="hub-task-content">
-                <h3>Make your decision</h3>
-                <p>Answer the critical questions and form your conclusions.</p>
+                <h3>Quiz</h3>
+                <p>Erworbene Wissen mit Quizfragen prüfen.</p>
               </div>
             </button>
           </div>

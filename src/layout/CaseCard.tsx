@@ -50,7 +50,9 @@ export function CaseCard({ gameCase, index }: Props) {
       </div>
 
       <div className="case-card-footer">
-        {locked ? "ACCESS RESTRICTED" : "OPEN CASE"}
+         <span className="hub-status">
+          {locked ? "ACCESS RESTRICTED" : "OPEN CASE"}
+          </span>
       </div>
     </motion.button>
   );

@@ -8,9 +8,9 @@ import { DecisionRoom } from "./pages/DecisionRoom";
 import { FactSheet } from "./pages/FactSheetPage";
 import LandingPage from "./pages/LandingPage";
 import CaseFilesPage from "./pages/CaseFilesPage";
-import { DataExplorer } from "./components/investigation/DataExplorer";
-import { EffectExplorer } from "./components/investigation/EffectExplorer";
-import { RegressionExplorer } from "./components/investigation/RegressionExplorer";
+import { DataExplorer } from "./pages/DataExplorer";
+import { EffectExplorer } from "./pages/EffectExplorer";
+import { RegressionExplorer } from "./pages/RegressionExplorer";
 
 import { cases } from "./data/cases";
 import { getBriefingAsset } from "./data/briefingAssets";

@@ -1,8 +1,8 @@
 import { motion } from "motion/react";
-import { ArrowLeft, FolderOpen, Archive } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import { cases } from "../data/cases";
-import { CaseCard } from "../components/CaseCard";
+import { CaseCard } from "../layout/CaseCard";
 import Topbar from "../layout/Topbar";
 import { useGameStore } from "../store/gameStore";
 
@@ -39,12 +39,6 @@ export default function CaseFilesPage() {
           ))}
         </div>
       </section>
-
-      <footer className="bottom-nav">
-        <span><FolderOpen size={15} /> CASE FILES</span>
-        <span> </span>
-        <span><Archive size={15} /> ARCHIVE</span>
-      </footer>
     </motion.main>
   );
 }

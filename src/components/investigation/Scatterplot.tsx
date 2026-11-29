@@ -14,7 +14,7 @@ import { type DatasetObservation } from "../../data/datasets";
 import {
   computeLinearRegressionWithCI,
   type RegressionPoint,
-} from "../../utils/computeCI";
+} from "../../utils/del_computeCI";
 import { chartDomain } from "./chartDomain";
 
 export interface ScatterplotProps {

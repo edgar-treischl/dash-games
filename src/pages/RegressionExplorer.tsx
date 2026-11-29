@@ -2,10 +2,10 @@ import { useState } from "react";
 import { ArrowLeft, TrendingUp } from "lucide-react";
 import { motion } from "motion/react";
 
-import { variableLabels } from "./variables";
-import { cases } from "../../data/cases";
-import { useGameStore } from "../../store/gameStore";
-import regressionResultsData from "../../data/regression_results_by_confounder.json";
+import { variableLabels } from "../components/investigation/variables";
+import { cases } from "../data/cases";
+import { useGameStore } from "../store/gameStore";
+import regressionResultsData from "../data/regression_results_by_confounder.json";
 
 type ConfoundrKey = "social_index" | "school_size" | "teacher_experience" | "school_type" | "social_group";
 

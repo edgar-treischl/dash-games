@@ -2,12 +2,12 @@ import { useState } from "react";
 import { ArrowLeft, BarChart3 } from "lucide-react";
 import { motion } from "motion/react";
 
-import { HistogramComponent } from "./HistogramComponent";
-import { BoxplotComponent } from "./BoxplotComponent";
-import { variables, variableLabels, variableUnits, type VariableId } from "./variables";
-import { datasets } from "../../data/datasets";
-import { cases } from "../../data/cases";
-import { useGameStore } from "../../store/gameStore";
+import { HistogramComponent } from "../components/investigation/HistogramComponent";
+import { BoxplotComponent } from "../components/investigation/BoxplotComponent";
+import { variables, variableLabels, variableUnits, type VariableId } from "../components/investigation/variables";
+import { datasets } from "../data/datasets";
+import { cases } from "../data/cases";
+import { useGameStore } from "../store/gameStore";
 
 export function DataExplorer() {
   const selectedCaseId = useGameStore((state) => state.selectedCaseId);

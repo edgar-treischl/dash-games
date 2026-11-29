@@ -2,13 +2,13 @@ import { useState } from "react";
 import { ArrowLeft, ChartScatter } from "lucide-react";
 import { motion } from "motion/react";
 
-import { Scatterplot } from "./Scatterplot";
-import { StratifiedScatterplot } from "./StratifiedScatterplot";
-import { variables, variableLabels, variableUnits, type VariableId } from "./variables";
-import { datasets } from "../../data/datasets";
-import { cases } from "../../data/cases";
-import { useGameStore } from "../../store/gameStore";
-import { pearsonCorrelation } from "./correlation";
+import { Scatterplot } from "../components/investigation/Scatterplot";
+import { StratifiedScatterplot } from "../components/investigation/StratifiedScatterplot";
+import { variables, variableLabels, variableUnits, type VariableId } from "../components/investigation/variables";
+import { datasets } from "../data/datasets";
+import { cases } from "../data/cases";
+import { useGameStore } from "../store/gameStore";
+import { pearsonCorrelation } from "../components/investigation/correlation";
 
 export function EffectExplorer() {
   const selectedCaseId = useGameStore((state) => state.selectedCaseId);
