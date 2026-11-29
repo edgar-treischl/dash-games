@@ -71,7 +71,7 @@ export function EffectExplorer() {
       <section className="hypothesis-panel" aria-label="Effect explorer">
         <div className="wall-title">
           <ChartScatter size={20} />
-          <span>EFFECT EXPLORER</span>
+          <span>EXPLORE</span>
         </div>
         <div className="explorer-layout">
           <aside className="chart-controls" aria-label="Explorer controls">

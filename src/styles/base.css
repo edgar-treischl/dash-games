@@ -52,6 +52,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding-top: 32px;
   padding-bottom: 25px;
   border-bottom: 1px solid var(--noir-border);
 }
@@ -62,6 +63,16 @@ button {
   gap: 12px;
   font: 13px var(--font-mono);
   letter-spacing: 2px;
+  border: none;
+  background: none;
+  color: var(--noir-ink);
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.2s ease;
+}
+
+.brand:hover {
+  opacity: 0.7;
 }
 
 .brand svg {
@@ -127,6 +138,10 @@ textarea:focus-visible {
   .headquarters,
   .briefing {
     padding: 22px 18px;
+  }
+
+  .topbar {
+    padding-top: 22px;
   }
 
   .division {

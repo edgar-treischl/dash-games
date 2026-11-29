@@ -4,6 +4,7 @@ import { Area, ComposedChart, Scatter, XAxis, YAxis, CartesianGrid, ResponsiveCo
 
 import { useGameStore } from "../store/gameStore";
 import { cases } from "../data/cases";
+import Topbar from "../layout/Topbar";
 import { 
   shoeIncomeData, 
   overallConfidenceBand,
@@ -55,6 +56,8 @@ export function FactSheet() {
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.25 }}
     >
+      <Topbar />
+
       <button className="back-button" onClick={returnToHeadquarters}>
         <ArrowLeft size={16} />
         HEADQUARTERS

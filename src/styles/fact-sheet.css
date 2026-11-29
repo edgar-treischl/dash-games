@@ -1,14 +1,28 @@
 .fact-sheet {
   min-height: 100vh;
-  padding: 2rem;
   background-color: var(--noir-bg) !important;
   color: var(--noir-ink) !important;
   font-family: "DM Sans", sans-serif;
+  max-width: 1280px;
+  margin: auto;
+  padding: 32px 48px;
+}
+
+.fact-sheet .topbar {
+  margin: 0 -48px 25px -48px;
+  padding: 0 48px 25px 48px;
+}
+
+.fact-sheet .back-button {
+  padding: 15px 0 30px;
+  margin: 0;
 }
 
 .fact-sheet-heading {
   margin: 2rem 0 3rem 0;
   text-align: left;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .fact-sheet-heading .eyebrow {
@@ -38,9 +52,8 @@
 
 .fact-sheet-section {
   margin: 3rem 0;
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .fact-sheet-section h2 {
@@ -257,13 +270,12 @@
 
 .fact-sheet-actions {
   margin: 4rem 0;
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
   display: flex;
   gap: 1rem;
   justify-content: center;
   flex-wrap: wrap;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .fact-sheet-actions .primary-button {
@@ -288,10 +300,23 @@
   box-shadow: 0 4px 12px rgba(214, 139, 72, 0.3);
 }
 
+.fact-sheet .back-button {
+  padding-left: 0;
+  padding-right: 0;
+  margin-top: 32px;
+  margin-bottom: 0;
+  padding-bottom: 30px;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .fact-sheet {
-    padding: 1.5rem;
+    padding: 22px 18px;
+  }
+
+  .fact-sheet .topbar {
+    margin: 0 -18px 25px -18px;
+    padding: 0 18px 25px 18px;
   }
 
   .fact-sheet-heading h1 {
