@@ -47,6 +47,7 @@ interface GameState {
     isCorrect: boolean
   ) => void;
   resetDecisionAnswers: () => void;
+  clearCache: () => void;
 }
 
 
@@ -202,6 +203,16 @@ export const useGameStore = create<GameState>()(
               [caseId]: { ...progress, decisionAnswers: {} },
             },
           };
+        });
+      },
+
+      clearCache: () => {
+        set({
+          selectedCaseId: null,
+          currentScreen: "landing",
+          progressByCase: {
+            "confounding_school_education": createInitialProgress(),
+          },
         });
       },
     }),

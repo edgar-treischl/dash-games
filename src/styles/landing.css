@@ -164,6 +164,23 @@
   color: var(--noir-accent);
 }
 
+.toast-notification {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 24px;
+  background: var(--noir-accent);
+  color: var(--noir-bg);
+  border-radius: 4px;
+  font: 12px var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  white-space: nowrap;
+}
+
 @media (max-width: 650px) {
   .hero {
     min-height: 280px;
@@ -181,5 +198,10 @@
   .bottom-nav {
     flex-wrap: wrap;
     gap: 15px;
+  }
+
+  .toast-notification {
+    font-size: 11px;
+    padding: 12px 20px;
   }
 }
