@@ -1,0 +1,26 @@
+{
+  "unadjusted": {
+    "model": "Model 1: Without social_index",
+    "estimate": 0.8574454,
+    "conf_low": 0.3810948,
+    "conf_high": 1.333796,
+    "p_value": 0.0004891462,
+    "significant": true,
+    "r_squared": 0.0662,
+    "n": 180
+  },
+  "adjusted": {
+    "model": "Model 2: With social_index",
+    "estimate": -0.0518206,
+    "conf_low": -0.5419891,
+    "conf_high": 0.4383479,
+    "p_value": 0.834974,
+    "significant": false,
+    "r_squared": 0.2751,
+    "n": 180
+  },
+  "confounding": {
+    "coefficient_change_percent": -106.0,
+    "interpretation": "Substantial"
+  }
+}

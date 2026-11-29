@@ -10,6 +10,7 @@ import LandingPage from "./pages/LandingPage";
 import CaseFilesPage from "./pages/CaseFilesPage";
 import { DataExplorer } from "./components/investigation/DataExplorer";
 import { EffectExplorer } from "./components/investigation/EffectExplorer";
+import { RegressionExplorer } from "./components/investigation/RegressionExplorer";
 
 import { cases } from "./data/cases";
 import { getBriefingAsset } from "./data/briefingAssets";
@@ -117,6 +118,10 @@ export default function App() {
 
         {currentScreen === "effect-explorer" && (
           <EffectExplorer key="effect-explorer" />
+        )}
+
+        {currentScreen === "regression-explorer" && (
+          <RegressionExplorer key="regression-explorer" />
         )}
 
         {currentScreen === "decision-room" && (

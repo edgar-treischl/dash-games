@@ -1,0 +1,132 @@
+{
+  "social_index": {
+    "unadjusted": {
+      "model": "Without confounder",
+      "estimate": 0.8574454,
+      "conf_low": 0.3843248,
+      "conf_high": 1.330566,
+      "p_value": 1,
+      "significant": false,
+      "r_squared": 0.0662,
+      "n": 180
+    },
+    "adjusted": {
+      "model": "With social_index",
+      "estimate": -0.0518206,
+      "conf_low": -0.5386466,
+      "conf_high": 0.4350054,
+      "p_value": 1,
+      "significant": false,
+      "r_squared": 0.2751,
+      "n": 180
+    },
+    "confounding": {
+      "coefficient_change_percent": -106.0,
+      "interpretation": "Substantial"
+    }
+  },
+  "school_size": {
+    "unadjusted": {
+      "model": "Without confounder",
+      "estimate": 0.8574454,
+      "conf_low": 0.3843248,
+      "conf_high": 1.330566,
+      "p_value": 1,
+      "significant": false,
+      "r_squared": 0.0662,
+      "n": 180
+    },
+    "adjusted": {
+      "model": "With school_size",
+      "estimate": 0.9471861,
+      "conf_low": 0.4640729,
+      "conf_high": 1.4302993,
+      "p_value": 1,
+      "significant": false,
+      "r_squared": 0.08,
+      "n": 180
+    },
+    "confounding": {
+      "coefficient_change_percent": 10.5,
+      "interpretation": "Minimal"
+    }
+  },
+  "teacher_experience": {
+    "unadjusted": {
+      "model": "Without confounder",
+      "estimate": 0.8574454,
+      "conf_low": 0.3843248,
+      "conf_high": 1.330566,
+      "p_value": 1,
+      "significant": false,
+      "r_squared": 0.0662,
+      "n": 180
+    },
+    "adjusted": {
+      "model": "With teacher_experience",
+      "estimate": 0.8704493,
+      "conf_low": 0.394621,
+      "conf_high": 1.3462776,
+      "p_value": 1,
+      "significant": false,
+      "r_squared": 0.0681,
+      "n": 180
+    },
+    "confounding": {
+      "coefficient_change_percent": 1.5,
+      "interpretation": "Negligible"
+    }
+  },
+  "school_type": {
+    "unadjusted": {
+      "model": "Without confounder",
+      "estimate": 0.8574454,
+      "conf_low": 0.3843248,
+      "conf_high": 1.330566,
+      "p_value": 1,
+      "significant": false,
+      "r_squared": 0.0662,
+      "n": 180
+    },
+    "adjusted": {
+      "model": "With school_type",
+      "estimate": 0.8352698,
+      "conf_low": 0.3727695,
+      "conf_high": 1.2977702,
+      "p_value": 1,
+      "significant": false,
+      "r_squared": 0.1135,
+      "n": 180
+    },
+    "confounding": {
+      "coefficient_change_percent": -2.6,
+      "interpretation": "Negligible"
+    }
+  },
+  "social_group": {
+    "unadjusted": {
+      "model": "Without confounder",
+      "estimate": 0.8574454,
+      "conf_low": 0.3843248,
+      "conf_high": 1.330566,
+      "p_value": 1,
+      "significant": false,
+      "r_squared": 0.0662,
+      "n": 180
+    },
+    "adjusted": {
+      "model": "With social_group",
+      "estimate": 0.2758781,
+      "conf_low": -0.193483,
+      "conf_high": 0.7452392,
+      "p_value": 0.9137304791,
+      "significant": false,
+      "r_squared": 0.2297,
+      "n": 180
+    },
+    "confounding": {
+      "coefficient_change_percent": -67.8,
+      "interpretation": "Substantial"
+    }
+  }
+}

@@ -14,6 +14,7 @@ export function EffectExplorer() {
   const selectedCaseId = useGameStore((state) => state.selectedCaseId);
   const goHome = useGameStore((state) => state.goHome);
   const returnToHeadquarters = useGameStore((state) => state.returnToHeadquarters);
+  const openRegressionExplorer = useGameStore((state) => state.openRegressionExplorer);
   const gameCase = cases.find((item) => item.id === selectedCaseId);
   const dataset = datasets.find((item) => item.id === gameCase?.datasetId);
 
@@ -215,8 +216,30 @@ export function EffectExplorer() {
             <p className="chart-months">
               {chartData.length} monthly observations · Each point represents one month
             </p>
+            <button className="next-button" onClick={openRegressionExplorer}>
+              Next: Regression Analysis →
+            </button>
           </div>
         </div>
+
+        <style>{`
+          .next-button {
+            margin-top: 20px;
+            padding: 12px 24px;
+            border: 1px solid var(--noir-accent);
+            background: var(--noir-accent);
+            color: white;
+            border-radius: 4px;
+            font: 12px var(--font-mono);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+          }
+          .next-button:hover {
+            background: var(--noir-accent-hover);
+            border-color: var(--noir-accent-hover);
+          }
+        `}</style>
       </section>
     </motion.main>
   );

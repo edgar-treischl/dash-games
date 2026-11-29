@@ -13,6 +13,7 @@ export function Headquarters() {
   const openFactSheet = useGameStore((state) => state.openFactSheet);
   const openVariablePicker = useGameStore((state) => state.openVariablePicker);
   const openEffectExplorer = useGameStore((state) => state.openEffectExplorer);
+  const openRegressionExplorer = useGameStore((state) => state.openRegressionExplorer);
   const openDecisionRoom = useGameStore((state) => state.openDecisionRoom);
   const gameCase = cases.find((item) => item.id === selectedCaseId);
 
@@ -84,8 +85,16 @@ export function Headquarters() {
               </div>
             </button>
 
-            <button className="hub-task-item" onClick={openDecisionRoom}>
+            <button className="hub-task-item" onClick={openRegressionExplorer}>
               <span className="hub-task-number">4</span>
+              <div className="hub-task-content">
+                <h3>Test for confounding</h3>
+                <p>Use regression analysis to control for confounding variables.</p>
+              </div>
+            </button>
+
+            <button className="hub-task-item" onClick={openDecisionRoom}>
+              <span className="hub-task-number">5</span>
               <div className="hub-task-content">
                 <h3>Make your decision</h3>
                 <p>Answer the critical questions and form your conclusions.</p>

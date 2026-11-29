@@ -64,37 +64,6 @@ export function Scatterplot({
     : [];
   const colorMin = colorValues.length > 0 ? Math.min(...colorValues) : 0;
   const colorMax = colorValues.length > 0 ? Math.max(...colorValues) : 1;
-  const colorRange = colorMax - colorMin || 1;
-
-  // Helper to convert numeric value to viridis-C color (option C)
-  // Viridis-C is a cividis-inspired palette: purple → teal → yellow
-  const getColor = (value: number | undefined) => {
-    if (value === undefined) return "#2878A0";
-    const normalized = (value - colorMin) / colorRange;
-    // Map normalized [0, 1] to the cividis palette
-    // Using 10-90% range of the full palette (begin=0.1, end=0.9)
-    const t = 0.1 + normalized * 0.8;
-    
-    // Viridis-C colors at key points (from matplotlib viridis)
-    // 0.1 (purple-blue): rgb(32, 10, 86)
-    // 0.4 (teal): rgb(43, 131, 147)
-    // 0.7 (cyan): rgb(135, 189, 109)
-    // 0.9 (yellow-green): rgb(253, 231, 36)
-    
-    if (t < 0.4) {
-      // Interpolate purple-blue to teal
-      const s = (t - 0.1) / 0.3;
-      return `rgb(${32 + s * 11}, ${10 + s * 121}, ${86 + s * 61})`;
-    } else if (t < 0.7) {
-      // Interpolate teal to cyan
-      const s = (t - 0.4) / 0.3;
-      return `rgb(${43 + s * 92}, ${131 + s * 58}, ${147 - s * 38})`;
-    } else {
-      // Interpolate cyan to yellow-green
-      const s = (t - 0.7) / 0.2;
-      return `rgb(${135 + s * 118}, ${189 + s * 42}, ${109 - s * 73})`;
-    }
-  };
 
   // Generate color legend stops (just min and max)
   const legendStops = colorKey ? [
@@ -188,20 +157,7 @@ export function Scatterplot({
               name="Monthly observations"
               data={chartData}
               fill="var(--noir-accent)"
-              shape={
-                colorKey ? (props: any) => {
-                  const { cx, cy, payload } = props;
-                  return (
-                    <circle
-                      cx={cx}
-                      cy={cy}
-                      r={3.5}
-                      fill={getColor(payload.color)}
-                      opacity={0.75}
-                    />
-                  );
-                } : undefined
-              }
+              isAnimationActive={false}
             />
           </ComposedChart>
         ) : (
@@ -249,20 +205,7 @@ export function Scatterplot({
               name="Monthly observations"
               data={chartData}
               fill="var(--noir-accent)"
-              shape={
-                colorKey ? (props: any) => {
-                  const { cx, cy, payload } = props;
-                  return (
-                    <circle
-                      cx={cx}
-                      cy={cy}
-                      r={3.5}
-                      fill={getColor(payload.color)}
-                      opacity={0.75}
-                    />
-                  );
-                } : undefined
-              }
+              isAnimationActive={false}
             />
           </ScatterChart>
         )}

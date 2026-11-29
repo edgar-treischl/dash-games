@@ -14,6 +14,7 @@ export type GameScreen =
   | "fact-sheet"
   | "data-explorer"
   | "effect-explorer"
+  | "regression-explorer"
   | "decision-room";
 
 export interface CaseProgress {
@@ -37,6 +38,7 @@ interface GameState {
 
   openVariablePicker: () => void;
   openEffectExplorer: () => void;
+  openRegressionExplorer: () => void;
   openDecisionRoom: () => void;
 
   updateHypothesis: (value: string) => void;
@@ -129,6 +131,12 @@ export const useGameStore = create<GameState>()(
         if (!get().selectedCaseId) return;
 
         set({ currentScreen: "effect-explorer" });
+      },
+
+      openRegressionExplorer: () => {
+        if (!get().selectedCaseId) return;
+
+        set({ currentScreen: "regression-explorer" });
       },
 
       openDecisionRoom: () => {
