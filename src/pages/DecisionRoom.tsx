@@ -4,6 +4,8 @@ import { motion } from "motion/react";
 
 import { cases } from "../data/cases";
 import { useGameStore } from "../store/gameStore";
+import Topbar from "../layout/Topbar";
+
 
 export function DecisionRoom() {
   const selectedCaseId = useGameStore((state) => state.selectedCaseId);
@@ -71,6 +73,7 @@ export function DecisionRoom() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
     >
+       <Topbar />
       <button className="back-button" onClick={returnToHeadquarters}>
         <ArrowLeft size={16} /> BACK TO HEADQUARTERS
       </button>

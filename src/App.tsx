@@ -2,10 +2,10 @@
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft } from "lucide-react";
 
-import { Headquarters } from "./components/Headquarters";
-import { CaseIntroduction } from "./components/CaseIntroduction";
-import { DecisionRoom } from "./components/DecisionRoom";
-import { FactSheet } from "./components/FactSheetPage";
+import { Headquarters } from "./pages/Headquarters";
+import { CaseIntroduction } from "./pages/CaseIntroduction";
+import { DecisionRoom } from "./pages/DecisionRoom";
+import { FactSheet } from "./pages/FactSheetPage";
 import LandingPage from "./pages/LandingPage";
 import CaseFilesPage from "./pages/CaseFilesPage";
 import { DataExplorer } from "./components/investigation/DataExplorer";

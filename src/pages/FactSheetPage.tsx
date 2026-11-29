@@ -1,6 +1,7 @@
-import { ArrowLeft, TrendingUp, AlertCircle } from "lucide-react";
+import { ArrowLeft, AlertCircle } from "lucide-react";
 import { motion } from "motion/react";
 import { Area, ComposedChart, Scatter, XAxis, YAxis, CartesianGrid, ResponsiveContainer, ReferenceLine } from "recharts";
+import CaseIntroButton from "../layout/CaseIntroButton";
 
 import { useGameStore } from "../store/gameStore";
 import { cases } from "../data/cases";
@@ -28,6 +29,8 @@ export function FactSheet() {
   const selectedCaseId = useGameStore((state) => state.selectedCaseId);
   const returnToHeadquarters = useGameStore((state) => state.returnToHeadquarters);
   const goHome = useGameStore((state) => state.goHome);
+  const goDataExplorer = useGameStore((state) => state.openVariablePicker);
+
 
   const gameCase = cases.find((item) => item.id === selectedCaseId);
 
@@ -289,10 +292,11 @@ export function FactSheet() {
 
       {/* Action Buttons */}
       <section className="fact-sheet-actions">
-        <button className="primary-button" onClick={returnToHeadquarters}>
-          <TrendingUp size={16} />
-          NEXT: DATA INVESTIGATION
-        </button>
+         <CaseIntroButton
+              onClick={goDataExplorer}
+              >
+                Go to DataExplorer
+            </CaseIntroButton>
       </section>
     </motion.main>
   );

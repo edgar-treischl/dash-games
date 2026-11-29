@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowUpRight, Fingerprint, X, Luggage, CircleCheckBig, FileText } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, X, Luggage, CircleCheckBig, FileText } from "lucide-react";
+import Topbar from "../layout/Topbar";
+import CaseIntroButton from "../layout/CaseIntroButton";
 
 import { cases } from "../data/cases";
 import { getBriefingAsset } from "../data/briefingAssets";
@@ -42,14 +44,7 @@ export function CaseIntroduction() {
       transition={{ duration: 0.3 }}
     >
       <div className="case-intro-layout">
-        <header className="topbar">
-          <div className="brand">
-            <Fingerprint size={27} />
-            <span>THE CORRELATION FILES</span>
-          </div>
-          <span className="division">INVESTIGATION DIVISION</span>
-        </header>
-
+        <Topbar />
         <button className="back-button hub-back" onClick={goHome}>
           <ArrowLeft size={16} /> BACK TO CASE FILES
         </button>
@@ -98,9 +93,11 @@ export function CaseIntroduction() {
 
             <section className="case-intro-actions">
               <p className="case-intro-prompt">Ready to begin the investigation?</p>
-              <button className="case-intro-cta" onClick={openHeadquarters}>
-                START INVESTIGATION <ArrowUpRight size={18} />
-              </button>
+              <CaseIntroButton
+              onClick={openHeadquarters}
+              >
+                START INVESTIGATION
+                </CaseIntroButton>
             </section>
           </div>
 

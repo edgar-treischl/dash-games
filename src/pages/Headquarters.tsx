@@ -1,8 +1,10 @@
 import { motion } from "motion/react";
-import { ArrowLeft, Fingerprint } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import { cases } from "../data/cases";
 import { useGameStore } from "../store/gameStore";
+import Topbar from "../layout/Topbar";
+
 
 export function Headquarters() {
   const selectedCaseId = useGameStore((state) => state.selectedCaseId);
@@ -35,14 +37,7 @@ export function Headquarters() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
-      <header className="topbar">
-        <div className="brand">
-          <Fingerprint size={27} />
-          <span>THE CORRELATION FILES</span>
-        </div>
-        <span className="division">INVESTIGATION DIVISION</span>
-      </header>
-
+       <Topbar />
       <button className="back-button hub-back" onClick={goHome}>
         <ArrowLeft size={16} /> BACK TO CASE FILES
       </button>
