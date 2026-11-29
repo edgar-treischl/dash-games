@@ -19,7 +19,7 @@ export function EffectExplorer() {
 
   const [xKey, setXKey] = useState<VariableId>("digital_devices");
   const [yKey, setYKey] = useState<VariableId>("math_performance");
-  const [colorKey, setColorKey] = useState<VariableId | undefined>("social_index");
+  const [colorKey, setColorKey] = useState<VariableId | undefined>();
   const [showRegression, setShowRegression] = useState(false);
   const [viewMode, setViewMode] = useState<"colored" | "stratified">("colored");
 
@@ -223,7 +223,7 @@ export function EffectExplorer() {
             )}
 
             <p className="chart-info">
-              {chartData.length} school observations
+              {chartData.length} school observations. Axes are scaled to the data and may not start at zero.
             </p>
 
             <button className="next-button" onClick={openRegressionExplorer}>

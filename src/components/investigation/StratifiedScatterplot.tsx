@@ -15,6 +15,7 @@ import {
   computeLinearRegressionWithCI,
   type RegressionPoint,
 } from "../../utils/computeCI";
+import { chartDomain } from "./chartDomain";
 
 export interface StratifiedScatterplotProps {
   data: DatasetObservation[];
@@ -84,7 +85,21 @@ export function StratifiedScatterplot({
   showRegression = false,
 }: StratifiedScatterplotProps) {
   const groups = stratifyData(data, stratifyKey);
-  const groupNames = Array.from(groups.keys());
+  const charts = Array.from(groups, ([groupName, groupData]) => {
+    const chartData = groupData.map((item) => ({
+      x: item[xKey] as number,
+      y: item[yKey] as number,
+    }));
+    const regressionData: RegressionPoint[] = showRegression
+      ? computeLinearRegressionWithCI(chartData)
+      : [];
+    return { groupName, groupData, chartData, regressionData };
+  });
+  const xDomain = chartDomain(data.map((item) => item[xKey] as number));
+  const yDomain = chartDomain([
+    ...data.map((item) => item[yKey] as number),
+    ...charts.flatMap((chart) => chart.regressionData.flatMap((point) => point.band)),
+  ]);
 
   // Colors for each group
   const groupColors = {
@@ -105,17 +120,7 @@ export function StratifiedScatterplot({
       }
     >
       <div className="stratified-charts-grid">
-        {groupNames.map((groupName) => {
-          const groupData = groups.get(groupName) || [];
-          const chartData = groupData.map((item) => ({
-            x: item[xKey] as number,
-            y: item[yKey] as number,
-          }));
-
-          const regressionData: RegressionPoint[] = showRegression
-            ? computeLinearRegressionWithCI(chartData)
-            : [];
-
+        {charts.map(({ groupName, groupData, chartData, regressionData }) => {
           const chartComponent = showRegression ? (
             <ComposedChart
               key={groupName}
@@ -126,6 +131,8 @@ export function StratifiedScatterplot({
               <XAxis
                 type="number"
                 dataKey="x"
+                domain={xDomain}
+                allowDataOverflow
                 name={xLabel}
                 stroke="var(--noir-muted)"
                 tick={tickStyle}
@@ -140,6 +147,8 @@ export function StratifiedScatterplot({
               <YAxis
                 type="number"
                 dataKey="y"
+                domain={yDomain}
+                allowDataOverflow
                 name={yLabel}
                 stroke="var(--noir-muted)"
                 tick={tickStyle}
@@ -191,6 +200,8 @@ export function StratifiedScatterplot({
               <XAxis
                 type="number"
                 dataKey="x"
+                domain={xDomain}
+                allowDataOverflow
                 name={xLabel}
                 stroke="var(--noir-muted)"
                 tick={tickStyle}
@@ -205,6 +216,8 @@ export function StratifiedScatterplot({
               <YAxis
                 type="number"
                 dataKey="y"
+                domain={yDomain}
+                allowDataOverflow
                 name={yLabel}
                 stroke="var(--noir-muted)"
                 tick={tickStyle}

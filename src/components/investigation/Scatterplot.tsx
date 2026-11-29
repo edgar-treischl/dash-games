@@ -15,6 +15,7 @@ import {
   computeLinearRegressionWithCI,
   type RegressionPoint,
 } from "../../utils/computeCI";
+import { chartDomain } from "./chartDomain";
 
 export interface ScatterplotProps {
   data: DatasetObservation[];
@@ -51,25 +52,45 @@ export function Scatterplot({
   colorKey,
   colorLabel,
 }: ScatterplotProps) {
-  const chartData = data.map((item) => ({
-    ...item,
-    x: item[xKey] as number,
-    y: item[yKey] as number,
-    color: colorKey ? (item[colorKey] as number) : undefined,
-  }));
-
-  // Find min and max for color scale
   const colorValues = colorKey
-    ? chartData.map((d) => d.color).filter((v): v is number => v !== undefined)
+    ? data.map((item) => item[colorKey]).filter((value): value is number =>
+        typeof value === "number" && Number.isFinite(value)
+      )
     : [];
   const colorMin = colorValues.length > 0 ? Math.min(...colorValues) : 0;
   const colorMax = colorValues.length > 0 ? Math.max(...colorValues) : 1;
 
-  // Generate color legend stops (just min and max)
-  const legendStops = colorKey ? [
-    { value: colorMin, label: `${colorMin.toFixed(0)}` },
-    { value: colorMax, label: `${colorMax.toFixed(0)}` },
-  ] : [];
+  const getColor = (value: number) => {
+    const position = colorMax === colorMin ? 0 : (value - colorMin) / (colorMax - colorMin);
+    const stops = [
+      { position: 0, color: [32, 10, 86] },
+      { position: 0.375, color: [43, 131, 147] },
+      { position: 0.75, color: [135, 189, 109] },
+      { position: 1, color: [253, 231, 36] },
+    ];
+    const upperIndex = Math.max(1, stops.findIndex((stop) => position <= stop.position));
+    const lower = stops[upperIndex - 1];
+    const upper = stops[upperIndex];
+    const fraction = (position - lower.position) / (upper.position - lower.position);
+    const channels = lower.color.map((channel, index) =>
+      Math.round(channel + fraction * (upper.color[index] - channel))
+    );
+    return `rgb(${channels.join(", ")})`;
+  };
+
+  const chartData = data.map((item) => {
+    const colorValue = colorKey ? item[colorKey] : undefined;
+    return {
+      ...item,
+      x: item[xKey] as number,
+      y: item[yKey] as number,
+      ...(colorKey && {
+        fill: typeof colorValue === "number" && Number.isFinite(colorValue)
+          ? getColor(colorValue)
+          : "var(--noir-muted)",
+      }),
+    };
+  });
 
   // Compute regression if requested
   const regressionData: RegressionPoint[] = showRegression
@@ -77,10 +98,15 @@ export function Scatterplot({
         chartData.map((d) => ({ x: d.x, y: d.y }))
       )
     : [];
+  const xDomain = chartDomain(chartData.map((point) => point.x));
+  const yDomain = chartDomain([
+    ...chartData.map((point) => point.y),
+    ...regressionData.flatMap((point) => point.band),
+  ]);
 
   return (
     <div
-      className="chart-container"
+      className="chart-container scatterplot-chart"
       role="img"
       aria-label={
         ariaLabel ||
@@ -91,7 +117,7 @@ export function Scatterplot({
         }${colorLabel ? ` colored by ${colorLabel}` : ""}. The observations are available in the data table below.`
       }
     >
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer width="100%" height={450}>
         {showRegression ? (
           <ComposedChart
             data={regressionData}
@@ -101,6 +127,8 @@ export function Scatterplot({
             <XAxis
               type="number"
               dataKey="x"
+              domain={xDomain}
+              allowDataOverflow
               name={xLabel}
               stroke="var(--noir-muted)"
               tick={tickStyle}
@@ -115,6 +143,8 @@ export function Scatterplot({
             <YAxis
               type="number"
               dataKey="y"
+              domain={yDomain}
+              allowDataOverflow
               name={yLabel}
               stroke="var(--noir-muted)"
               tick={tickStyle}
@@ -169,6 +199,8 @@ export function Scatterplot({
             <XAxis
               type="number"
               dataKey="x"
+              domain={xDomain}
+              allowDataOverflow
               name={xLabel}
               stroke="var(--noir-muted)"
               tick={tickStyle}
@@ -183,6 +215,8 @@ export function Scatterplot({
             <YAxis
               type="number"
               dataKey="y"
+              domain={yDomain}
+              allowDataOverflow
               name={yLabel}
               stroke="var(--noir-muted)"
               tick={tickStyle}
@@ -210,17 +244,14 @@ export function Scatterplot({
           </ScatterChart>
         )}
       </ResponsiveContainer>
-      {colorKey && colorLabel && (
+      {colorKey && colorLabel && colorValues.length > 0 && (
         <div className="chart-color-legend">
           <p className="legend-label">{colorLabel}</p>
           <div className="legend-gradient">
             <div className="legend-gradient-bar" />
             <div className="legend-labels">
-              {legendStops.map((stop, idx) => (
-                <span key={idx} className="legend-value">
-                  {stop.label}
-                </span>
-              ))}
+              <span className="legend-value">{colorMin}</span>
+              <span className="legend-value">{colorMax}</span>
             </div>
           </div>
         </div>

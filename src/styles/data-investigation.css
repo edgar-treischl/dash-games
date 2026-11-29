@@ -103,6 +103,10 @@
   flex-direction: column;
 }
 
+.chart-container.scatterplot-chart {
+  height: auto;
+}
+
 .chart-months {
   margin: 16px 0 0;
   color: var(--noir-muted);
@@ -351,13 +355,10 @@
   border-radius: 2px;
   background: linear-gradient(
     to right,
-    rgb(32, 10, 86),
-    rgb(37, 70, 116),
-    rgb(43, 131, 147),
-    rgb(89, 160, 128),
-    rgb(135, 189, 109),
-    rgb(194, 210, 72),
-    rgb(253, 231, 36)
+    rgb(32, 10, 86) 0%,
+    rgb(43, 131, 147) 37.5%,
+    rgb(135, 189, 109) 75%,
+    rgb(253, 231, 36) 100%
   );
   min-height: 20px;
 }
