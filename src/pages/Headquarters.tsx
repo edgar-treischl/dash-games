@@ -45,15 +45,13 @@ export function Headquarters() {
       <div className="hub-heading">
         <div>
           <span className="eyebrow">HEADQUARTERS</span>
-          <h1>Investigation desk</h1>
-          <p>Learn about the case and analyze the data.</p>
+           <h1 id="hub-case-tasks-title">{gameCase.title}</h1>
         </div>
-        <span className="hub-status">CASE OPEN</span>
       </div>
 
       <div className="hub-desk">
         <section className="hub-tasks" aria-labelledby="hub-case-tasks-title">
-          <h2 id="hub-case-tasks-title">{gameCase.title}</h2>
+          <p>Aufgabe des Cases:</p>
 
           <div className="hub-tasks-list">
             <button className="hub-task-item" onClick={openFactSheet}>
